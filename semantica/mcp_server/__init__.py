@@ -78,7 +78,7 @@ _graph: Any = None
 # save_to_file to avoid overwriting the original file with an empty graph.
 _kg_load_ok: bool = True
 
-__all__ = ["_kg_load_ok", "main", "server"]
+__all__ = ["_kg_load_ok", "main"]
 _graph_cache: Any = None
 
 
