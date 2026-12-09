@@ -20,6 +20,8 @@ from semantica.context.grounded_context_types import (
 from semantica.reasoning._truth_maintenance_validation import validate_fact_text
 from semantica.utils.exceptions import ValidationError
 
+from ._retrieved_context import RetrievedContext
+
 _ANNOTATION_SCHEMA_VERSION = 1
 _ANNOTATION_KEYS = frozenset(
     {
@@ -142,8 +144,6 @@ def evaluate_candidate(candidate: Any, *, view: ContextReadView) -> str | None:
     ``truth_maintenance_validation`` stamps on the candidate are never
     consulted: only the supplied view is authoritative.
     """
-
-    from .context_retriever import RetrievedContext
 
     if not isinstance(candidate, RetrievedContext):
         raise ValidationError(

@@ -64,7 +64,8 @@ def check(label: str) -> Callable[[Callable[[], list[str]]], None]:
 
 
 def read(path: str) -> str:
-    return open(path, encoding="utf-8").read()
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
 
 
 # ── 1. docs.json is valid JSON ────────────────────────────────────────────────
