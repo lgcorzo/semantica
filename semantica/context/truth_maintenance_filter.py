@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from copy import deepcopy
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from semantica.reasoning import TruthMaintenanceSession, TruthMaintenanceSnapshot
 from semantica.utils.exceptions import ProcessingError, ValidationError
@@ -23,9 +23,7 @@ from ._context_dependencies import (
     _validated_attachments,
     _validated_dependencies,
 )
-
-if TYPE_CHECKING:  # pragma: no cover - import kept out of runtime cycle
-    from .context_retriever import RetrievedContext
+from ._retrieved_context import RetrievedContext
 
 
 class TruthMaintenanceContextFilter:
@@ -87,8 +85,6 @@ class TruthMaintenanceContextFilter:
         originals are never modified. Invalid annotations remove the whole
         candidate without failing the call.
         """
-
-        from .context_retriever import RetrievedContext
 
         active_ids = frozenset(
             support.support_id for support in snapshot.active_supports

@@ -5704,7 +5704,7 @@ def pipeline_run(cli_ctx: CLIContext, pipeline_file: str, parallel: int,
 @click.pass_obj
 def pipeline_status(cli_ctx: CLIContext, local_json: bool) -> None:
     """Show status of a running pipeline."""
-    cli_ctx = _require_ctx(cli_ctx)
+    _require_ctx(cli_ctx)
 
     def _action() -> None:
         # ExecutionEngine.pipeline_status is an in-memory dict and
@@ -5725,7 +5725,7 @@ def pipeline_status(cli_ctx: CLIContext, local_json: bool) -> None:
 @click.pass_obj
 def pipeline_stop(cli_ctx: CLIContext) -> None:
     """Stop a running pipeline."""
-    cli_ctx = _require_ctx(cli_ctx)
+    _require_ctx(cli_ctx)
 
     def _action() -> None:
         # stop_pipeline() does set a flag the run loop honours (execution_engine.py

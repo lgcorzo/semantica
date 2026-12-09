@@ -77,7 +77,6 @@ License: MIT
 """
 
 from datetime import datetime, timezone
-from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple, Union
 
 from ..utils.logging import get_logger
@@ -89,6 +88,7 @@ from ..kg.centrality_calculator import CentralityCalculator
 from ..kg.community_detector import CommunityDetector
 from ..kg.similarity_calculator import SimilarityCalculator
 from ..utils.exceptions import ValidationError
+from ._retrieved_context import RetrievedContext
 from .truth_maintenance_filter import TruthMaintenanceContextFilter
 from .tiers import TierCalculator, TrustTier
 try:
@@ -99,18 +99,6 @@ except Exception:  # pragma: no cover
     _TemporalGraphQuery = None  # type: ignore[assignment,misc]
     _parse_temporal_value = None  # type: ignore[assignment]
     _TEMPORAL_AVAILABLE = False
-
-
-@dataclass
-class RetrievedContext:
-    """Retrieved context item."""
-
-    content: str
-    score: float
-    source: Optional[str] = None
-    metadata: Dict[str, Any] = field(default_factory=dict)
-    related_entities: List[Dict[str, Any]] = field(default_factory=list)
-    related_relationships: List[Dict[str, Any]] = field(default_factory=list)
 
 
 class ContextRetriever:
