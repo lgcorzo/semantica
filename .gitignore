@@ -126,3 +126,5 @@ demo_out/
 
 # Worktrees
 .worktrees/
+.code-review-graph/
+graphify-out/
