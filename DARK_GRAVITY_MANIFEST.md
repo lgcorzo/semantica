@@ -18,14 +18,14 @@ Dark Gravity (**Autonomous Portfolio Engineering**) is a Kubernetes-native **Aut
 
 ## How This Repo Fits
 - **Repository**: `semantica` (`maintained_fork` under `MAINTAINED_FORK_PROFILE` · **Wave 2 — Strategic Forks**)
-- **Role**: Semantic provenance engine consuming `agent-thought` Kafka streams, archiving to MinIO `semantica-provenance`, and checking Swarm lane conflicts.
+- **Role**: Strategic fork (`MAINTAINED_FORK_PROFILE`). At runtime in the cluster, `svc:semantica` acts as Dark Gravity's causal provenance engine consuming `agent-thought` Kafka streams, persisting linked mission DAGs + offsets to MinIO `semantica-provenance` (with a local SQLite WAL crash buffer), and checking Swarm cross-lane AST conflicts. Public portal `knowledge_graph.{json,graphml,rdf}` artifacts are generated deterministically offline/in CI separately from runtime `svc:semantica`.
 - **Fork Governance**: Preserves upstream directory layout and `LICENSE`, omits `upstream` remote, and avoids intrusive scaffolding (`MAINTAINED_FORK_PROFILE`).
 - **Local Docs**: [AGENTS.md](./AGENTS.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [REPOSITORIES.md](./REPOSITORIES.md)
 
 ## Global Architecture Spine
 1. **WHAT (SDD Contract)**: `spec-kit` (`constitution.md` -> `spec.md` -> `plan.md` -> `tasks.md`).
 2. **Bridge**: `speckit-superpowers-bridge` enforces boundary guards and `.specify/superpowers-handoff.json`.
-3. **HOW (Execution)**: `RustantAgent` & `ZeroClawAgent` execute **5 Hatchet durable steps** (`rustant-plan`, `zeroclaw-execute`, `zeroclaw-validate`, `rustant-review`, `factory-deliver`) post-Kafka `mission-ingestion`.
+3. **HOW (Execution)**: `RustantAgent` & `ZeroClawAgent` execute **5 Hatchet durable steps** (`rustant-plan`, `zeroclaw-execute`, `zeroclaw-validate`, `rustant-review`, `factory-deliver`) post-Kafka `mission-input`.
 4. **Governance**: `FR-008`/`CTRL-02` gVisor live exit stays `TESTED` until `AUD-010` closes; **Vertex 4 HITL** forbids autonomous merges to `main`; **no third-party compliance certification is claimed**.
 
 ## Active Research Questions
