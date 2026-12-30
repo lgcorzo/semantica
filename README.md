@@ -1,3 +1,5 @@
+> **Fork Notice:** This is a maintained fork of [`semantica-agi/semantica`](https://github.com/semantica-agi/semantica) for the Dark Gravity ecosystem. See [FORK_NOTICE.md](./FORK_NOTICE.md) and [LICENSE](./LICENSE) for attribution and licensing details.
+
 <div align="center">
 
 <img src="Semantica Logo.png" alt="Semantica" width="420"/>
