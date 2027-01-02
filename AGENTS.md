@@ -13,7 +13,7 @@
 - **Canonical Ecosystem Invariants**:
   - **Fork Policy (`MAINTAINED_FORK_PROFILE`)**: Preserve upstream directory layouts & `LICENSE`, omit `upstream` remote, use `[agent]` commit prefixes, route security advisories privately, and NEVER auto-merge PRs (`Vertex 4 HITL`).
   - **Portfolio Reconciliation**: `64` public repositories (`22` original + `42` maintained forks; `69` historical baseline; `72` Spec `004` inventory). `lgcorzo/kes` is permanently `FROZEN_READONLY`.
-  - **Mission & Isolation**: Kafka `mission-ingestion` -> **5 Hatchet durable steps**; `gVisor` (`runsc`) (`FR-008`/`CTRL-02` kept `TESTED` until `AUD-010` closes); **no third-party compliance certification is claimed**.
+  - **Mission & Isolation**: Kafka `mission-input` -> **5 Hatchet durable steps**; `gVisor` (`runsc`) (`FR-008`/`CTRL-02` kept `TESTED` until `AUD-010` closes); **no third-party compliance certification is claimed**.
 <!-- DARK-GRAVITY-CONTEXT:END -->
 
 # AGENTS.md — `semantica`
